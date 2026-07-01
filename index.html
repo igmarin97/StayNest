@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayNest</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<h2>StayNest</h2>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Skills</a></li>
+<li><a href="#">Projects</a></li>
+<li><a href="#">Contact</a></li>
+
+<li id="loginArea">
+    <a href="login.html">Login</a>
+</li>
+
+</ul>
+
+</nav>
+<section class="hero">
+
+<div class="content">
+
+<h1>Find PG, Flats & Rooms Easily</h1>
+
+<p>
+Pay a small membership fee to contact verified property owners.
+</p>
+
+<h2>Introductory Offer ₹300 Only</h2>
+
+<a href="#" class="btn">Get Started</a>
+
+<div class="search-box">
+    <input type="text" placeholder="Search City, PG or Flat">
+    <button>Search</button>
+</div>
+
+</div>
+
+</section>
+
+<div id="results" class="results">
+
+    <div class="card">
+        <img src="images/pg1.jpg">
+        <h3>PG for Boys</h3>
+        <p>📍 Laxmi Nagar, Delhi</p>
+        <h4>₹8,000 / month</h4>
+    </div>
+
+    <div class="card">
+        <img src="images/pg2.jpg">
+        <h3>Girls PG</h3>
+        <p>📍 Mukherjee Nagar</p>
+        <h4>₹9,500 / month</h4>
+    </div>
+
+    <div class="card">
+        <img src="images/flat1.jpg">
+        <h3>1 BHK Flat</h3>
+        <p>📍 Noida Sector 62</p>
+        <h4>₹14,000 / month</h4>
+    </div>
+
+</div>
+
+<!-- YAHAN PASTE KARO -->
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h2>1000+</h2>
+        <p>Verified PGs</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>500+</h2>
+        <p>Flats</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>200+</h2>
+        <p>Hostels</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>24/7</h2>
+        <p>Support</p>
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+    <h2 class="title">About StayNest</h2>
+
+    <div class="about-box">
+
+        <p>
+            StayNest helps students and working professionals find verified PGs,
+            rooms and flats easily. Pay a small membership fee and contact
+            property owners directly without any hassle.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="properties" id="skills">
+
+    <h2 class="title">Featured Properties</h2>
+
+    <div class="property-container">
+
+        <div class="card">
+            <img src="images/pg1.jpg" class="property-img">
+            <h3>PG for Boys</h3>
+            <p>📍 Laxmi Nagar, Delhi</p>
+            <h4>₹8,000 / month</h4>
+            <a href="#" class="btn">View Details</a>
+        </div>
+
+        <div class="card">
+            <img src="images/pg2.jpg" class="property-img">
+            <h3>Girls PG</h3>
+            <p>📍 Mukherjee Nagar</p>
+            <h4>₹9,500 / month</h4>
+            <a href="#" class="btn">View Details</a>
+        </div>
+
+        <div class="card">
+            <img src="images/flat1.jpg" class="property-img">
+            <h3>1 BHK Flat</h3>
+            <p>📍 Noida Sector 62</p>
+            <h4>₹14,000 / month</h4>
+            <a href="#" class="btn">View Details</a>
+        </div>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyC6UqdLivhZ3F3YgbHJgcsj4Ne_21U6zpk",
+    authDomain: "staynest-89aa0.firebaseapp.com",
+    projectId: "staynest-89aa0",
+    storageBucket: "staynest-89aa0.firebasestorage.app",
+    messagingSenderId: "242393275765",
+    appId: "1:242393275765:web:88d55e75f6b4b7a04f073c"
+  };
+
+  // Initialize Firebase
+
+  const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+const container = document.querySelector(".property-container");
+
+container.innerHTML = "";
+
+const querySnapshot = await getDocs(collection(db, "properties"));
+
+querySnapshot.forEach((doc) => {
+    const data = doc.data();
+
+    container.innerHTML += 
+        `<div class="card">
+            <img src="${data.image}" class="property-img">
+            <h3>${data.title}</h3>
+            <p>📍 ${data.location}</p>
+            <h4>₹${data.price} / month</h4>
+            <a href="#" class="btn">View Details</a>
+        </div>`;
+});
+
+</script>
+</body>
+</html>

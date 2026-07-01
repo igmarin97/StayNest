@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayNest Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+<h2>Add Property</h2>
+
+<input type="text" id="title" placeholder="Property Name">
+<input type="text" id="location" placeholder="Location">
+<input type="number" id="price" placeholder="Rent">
+<input type="text" id="image" placeholder="Image URL">
+
+<button id="addProperty">Add Property</button>
+
+</div>
+
+<script type="module">
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC6UqdLivhZ3F3YgbHJgcsj4Ne_21U6zpk",
+  authDomain: "staynest-89aa0.firebaseapp.com",
+  projectId: "staynest-89aa0",
+  storageBucket: "staynest-89aa0.firebasestorage.app",
+  messagingSenderId: "242393275765",
+  appId: "1:242393275765:web:88d55e75f6b4b7a04f073c"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document.getElementById("addProperty").addEventListener("click", async () => {
+
+  const title = document.getElementById("title").value;
+  const location = document.getElementById("location").value;
+  const price = document.getElementById("price").value;
+  const image = document.getElementById("image").value;
+
+  try {
+    await addDoc(collection(db, "properties"), {
+      title,
+      location,
+      price,
+      image,
+      createdAt: new Date()
+    });
+
+    alert("Property Added Successfully!");
+
+    document.getElementById("title").value = "";
+    document.getElementById("location").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("image").value = "";
+
+  } catch (e) {
+    alert(e.message);
+  }
+
+});
+
+document.getElementById("addProperty").addEventListener("click", async () => {
+
+    const title = document.getElementById("title").value;
+    const location = document.getElementById("location").value;
+    const price = document.getElementById("price").value;
+    const image = document.getElementById("image").value;
+
+    await addDoc(collection(db, "properties"), {
+        title,
+        location,
+        price,
+        image
+    });
+
+    alert("Property Added Successfully!");
+});
+
+</script>
+
+</body>
+</html>

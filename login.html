@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayNest Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+
+<img src="images/logo.png" class="login-logo">
+
+    <h2>StayNest Login</h2>
+
+    <input id="loginEmail" type="email" placeholder="Enter Email">
+
+<input id="loginPassword" type="password" placeholder="Enter Password">
+
+<button id="loginBtn">Login</button>
+<button id="googleLogin">Continue with Google</button>
+
+    <p>Don't have an account?</p>
+
+    <a href="register.html">Create Account</a>
+
+</div>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyC6UqdLivhZ3F3YgbHJgcsj4Ne_21U6zpk",
+    authDomain: "staynest-89aa0.firebaseapp.com",
+    projectId: "staynest-89aa0",
+    storageBucket: "staynest-89aa0.firebasestorage.app",
+    messagingSenderId: "242393275765",
+    appId: "1:242393275765:web:88d55e75f6b4b7a04f073c"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+document.getElementById("googleLogin").addEventListener("click", () => {
+    signInWithPopup(auth, provider)
+        .then((result) => {
+            const user = result.user;
+
+            localStorage.setItem("userName", user.displayName);
+            localStorage.setItem("userPhoto", user.photoURL);
+            localStorage.setItem("userEmail", user.email);
+
+            window.location.href = "index.html";
+        })
+        .catch((error) => {
+            alert(error.message);
+        });
+});
+</script>
+
+</body>
+</html>

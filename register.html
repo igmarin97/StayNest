@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayNest Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+
+    <img src="images/logo.png" class="login-logo">
+
+    <h2>Create Account</h2>
+
+    <input id="registerName" type="text" placeholder="Full Name">
+
+<input id="registerEmail" type="email" placeholder="Enter Email">
+
+<input id="registerPassword" type="password" placeholder="Create Password">
+
+<button id="registerBtn">Create Account</button>
+
+    <p>Already have an account?</p>
+    <a href="login.html">Login</a>
+
+</div>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyC6UqdLivhZ3F3YgbHJgcsj4Ne_21U6zpk",
+    authDomain: "staynest-89aa0.firebaseapp.com",
+    projectId: "staynest-89aa0",
+    storageBucket: "staynest-89aa0.firebasestorage.app",
+    messagingSenderId: "242393275765",
+    appId: "1:242393275765:web:88d55e75f6b4b7a04f073c"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+const registerBtn = document.getElementById("registerBtn");
+
+registerBtn.addEventListener("click", () => {
+
+    const email = document.getElementById("registerEmail").value;
+    const password = document.getElementById("registerPassword").value;
+
+    createUserWithEmailAndPassword(auth, email, password)
+    .then(() => {
+        alert("Account Created Successfully!");
+        window.location.href = "login.html";
+    })
+    .catch((error) => {
+        alert(error.message);
+    });
+
+});
+
+</script>
+
+</body>
+</html>
